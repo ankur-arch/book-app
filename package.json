@@ -16,6 +16,7 @@
     "migration:apply": "bun prisma-next migration apply",
     "migration:status": "bun prisma-next migration status",
     "migration:show": "bun prisma-next migration show",
+    "migration:check": "bun scripts/migration-check.ts",
     "skills:sync": "skills experimental_sync --agent \"*\" -y"
   },
   "dependencies": {
