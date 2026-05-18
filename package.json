@@ -1,0 +1,40 @@
+{
+  "name": "book-app",
+  "private": true,
+  "packageManager": "bun@1.3.9",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "build": "tsc --noEmit",
+    "start": "bun src/index.ts",
+    "contract:emit": "bun prisma-next contract emit",
+    "db:init": "bun prisma-next db init",
+    "db:update": "bun prisma-next db update",
+    "db:verify": "bun prisma-next db verify",
+    "db:seed": "bun prisma/seed.ts",
+    "migration:plan": "bun prisma-next migration plan",
+    "migration:apply": "bun prisma-next migration apply",
+    "migration:status": "bun prisma-next migration status",
+    "migration:show": "bun prisma-next migration show",
+    "skills:sync": "skills experimental_sync --agent \"*\" -y"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.9",
+    "@prisma-next/postgres": "0.8.0",
+    "dotenv": "^17.4.2",
+    "hono": "^4.12.2"
+  },
+  "devDependencies": {
+    "@prisma-next/adapter-postgres": "0.8.0",
+    "@prisma-next/agent-skill": "0.0.1",
+    "@prisma-next/cli": "0.8.0",
+    "@prisma-next/contract": "0.8.0",
+    "@prisma-next/sql-contract": "0.8.0",
+    "@prisma-next/sql-orm-client": "0.8.0",
+    "@prisma-next/target-postgres": "0.8.0",
+    "@types/node": "^25.6.2",
+    "prisma-next": "0.8.0",
+    "skills": "1.5.7",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,16 @@
+// contract.prisma
+model Book {
+  id       String   @id @default(uuid())
+  title    String
+  authorId String
+  author   Author   @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  addedAt  DateTime @default(now())
+
+  @@index([authorId])
+}
+
+model Author {
+  id   String  @id @default(uuid())
+  name String
+  bio  String?
+}

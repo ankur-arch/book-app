@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "skills": {
+    "dotenv": {
+      "source": "dotenv",
+      "sourceType": "node_modules",
+      "computedHash": "7580a9737aebb75d98d174bed9b3545586db2d3a112f0fe69c8b79eecfd5ce99"
+    },
+    "dotenvx": {
+      "source": "dotenv",
+      "sourceType": "node_modules",
+      "computedHash": "851072ff03649019eeadb9780b87eacdc3e0b39b8407105354144f692ebc699b"
+    },
+    "prisma-next": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "b84506b23a8ddb8d170b99665c6f16c35ea2c19a7e870622fdbcb3a647c8688e"
+    },
+    "prisma-next-build": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "3a912b373a91de66e1b797a2b4f76278d6f8a33ef95e76a86c926950e4312430"
+    },
+    "prisma-next-contract": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "58ad8404e975581e06f697db9799a428982d834118e9ef2bdcc22ec6badeb4ca"
+    },
+    "prisma-next-debug": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "c8d20640d57a4b93f0cd20c61e788f357863e3844c677274d0138de9910df76b"
+    },
+    "prisma-next-feedback": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "959738888ba233c1e69cb5f0606cdae6058569dc7cfdccb70b08dbe039b0bcdd"
+    },
+    "prisma-next-migration-review": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "9c863b65186d7123e8db86aaf9761e88a7b57aa7114082467f64e05a36387e56"
+    },
+    "prisma-next-migrations": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "dfdd0b4e2cbb0b4785d79bc0e6c0670028ec6e8e4e3aae1c1c1e8e9e8a27248b"
+    },
+    "prisma-next-queries": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "b3653050daca26d91e99ed6227b8f681d056da60a44cb4b302b7e097a8f7a202"
+    },
+    "prisma-next-runtime": {
+      "source": "@prisma-next/agent-skill",
+      "sourceType": "node_modules",
+      "computedHash": "3757e4e4b95023bd807bc22476ae996bcabd135c42f40a81ef0989090a08fa91"
+    }
+  }
+}
