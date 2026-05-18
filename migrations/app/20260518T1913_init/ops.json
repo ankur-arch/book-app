@@ -1,0 +1,130 @@
+[
+  {
+    "id": "table.author",
+    "label": "Create table \"author\"",
+    "summary": "Creates table \"author\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "author"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"author\" does not exist",
+        "sql": "SELECT to_regclass('\"public\".\"author\"') IS NULL"
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"author\"",
+        "sql": "CREATE TABLE \"public\".\"author\" (\n  \"bio\" text,\n  \"id\" character(36) NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"author\" exists",
+        "sql": "SELECT to_regclass('\"public\".\"author\"') IS NOT NULL"
+      }
+    ]
+  },
+  {
+    "id": "table.book",
+    "label": "Create table \"book\"",
+    "summary": "Creates table \"book\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "book"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"book\" does not exist",
+        "sql": "SELECT to_regclass('\"public\".\"book\"') IS NULL"
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"book\"",
+        "sql": "CREATE TABLE \"public\".\"book\" (\n  \"addedAt\" timestamptz DEFAULT (now()) NOT NULL,\n  \"authorId\" text NOT NULL,\n  \"id\" character(36) NOT NULL,\n  \"title\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"book\" exists",
+        "sql": "SELECT to_regclass('\"public\".\"book\"') IS NOT NULL"
+      }
+    ]
+  },
+  {
+    "id": "index.book.book_authorId_idx",
+    "label": "Create index \"book_authorId_idx\" on \"book\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "book_authorId_idx",
+        "table": "book"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"book_authorId_idx\" does not exist",
+        "sql": "SELECT to_regclass('\"public\".\"book_authorId_idx\"') IS NULL"
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"book_authorId_idx\"",
+        "sql": "CREATE INDEX \"book_authorId_idx\" ON \"public\".\"book\" (\"authorId\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"book_authorId_idx\" exists",
+        "sql": "SELECT to_regclass('\"public\".\"book_authorId_idx\"') IS NOT NULL"
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.book.book_authorId_fkey",
+    "label": "Add foreign key \"book_authorId_fkey\" on \"book\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "book_authorId_fkey",
+        "table": "book"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"book_authorId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (\n  SELECT 1 FROM pg_constraint c\n  JOIN pg_namespace n ON c.connamespace = n.oid\n  WHERE c.conname = 'book_authorId_fkey'\n  AND n.nspname = 'public'\n  AND c.conrelid = to_regclass('\"public\".\"book\"')\n)"
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"book_authorId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"book\"\nADD CONSTRAINT \"book_authorId_fkey\"\nFOREIGN KEY (\"authorId\")\nREFERENCES \"public\".\"author\" (\"id\")\nON DELETE RESTRICT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"book_authorId_fkey\" exists",
+        "sql": "SELECT EXISTS (\n  SELECT 1 FROM pg_constraint c\n  JOIN pg_namespace n ON c.connamespace = n.oid\n  WHERE c.conname = 'book_authorId_fkey'\n  AND n.nspname = 'public'\n  AND c.conrelid = to_regclass('\"public\".\"book\"')\n)"
+      }
+    ]
+  }
+]

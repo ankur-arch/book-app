@@ -1,0 +1,556 @@
+{
+  "from": "sha256:64692307267339803ca6cfb9fe6f5a3130a111e6ac9905fe9bfca5a9ee9d2793",
+  "to": "sha256:7d942a3df199fd9480a229c2766a2477152c8a92ab23772ca201f995ee11ffbc",
+  "labels": [],
+  "providedInvariants": [],
+  "createdAt": "2026-05-18T19:31:46.763Z",
+  "fromContract": {
+    "schemaVersion": "1",
+    "targetFamily": "sql",
+    "target": "postgres",
+    "profileHash": "sha256:1a8dbe044289f30a1de958fe800cc5a8378b285d2e126a8c44b58864bac2c18e",
+    "roots": {
+      "author": "Author",
+      "book": "Book"
+    },
+    "models": {
+      "Author": {
+        "fields": {
+          "bio": {
+            "nullable": true,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          },
+          "id": {
+            "nullable": false,
+            "type": {
+              "codecId": "sql/char@1",
+              "kind": "scalar",
+              "typeParams": {
+                "length": 36
+              }
+            }
+          },
+          "name": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          }
+        },
+        "relations": {},
+        "storage": {
+          "fields": {
+            "bio": {
+              "column": "bio"
+            },
+            "id": {
+              "column": "id"
+            },
+            "name": {
+              "column": "name"
+            }
+          },
+          "table": "author"
+        }
+      },
+      "Book": {
+        "fields": {
+          "addedAt": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/timestamptz@1",
+              "kind": "scalar"
+            }
+          },
+          "authorId": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          },
+          "id": {
+            "nullable": false,
+            "type": {
+              "codecId": "sql/char@1",
+              "kind": "scalar",
+              "typeParams": {
+                "length": 36
+              }
+            }
+          },
+          "title": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          }
+        },
+        "relations": {
+          "author": {
+            "cardinality": "N:1",
+            "on": {
+              "localFields": [
+                "authorId"
+              ],
+              "targetFields": [
+                "id"
+              ]
+            },
+            "to": "Author"
+          }
+        },
+        "storage": {
+          "fields": {
+            "addedAt": {
+              "column": "addedAt"
+            },
+            "authorId": {
+              "column": "authorId"
+            },
+            "id": {
+              "column": "id"
+            },
+            "title": {
+              "column": "title"
+            }
+          },
+          "table": "book"
+        }
+      }
+    },
+    "storage": {
+      "storageHash": "sha256:64692307267339803ca6cfb9fe6f5a3130a111e6ac9905fe9bfca5a9ee9d2793",
+      "tables": {
+        "author": {
+          "columns": {
+            "bio": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": true
+            },
+            "id": {
+              "codecId": "sql/char@1",
+              "nativeType": "character",
+              "nullable": false,
+              "typeParams": {
+                "length": 36
+              }
+            },
+            "name": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            }
+          },
+          "foreignKeys": [],
+          "indexes": [],
+          "primaryKey": {
+            "columns": [
+              "id"
+            ]
+          },
+          "uniques": []
+        },
+        "book": {
+          "columns": {
+            "addedAt": {
+              "codecId": "pg/timestamptz@1",
+              "default": {
+                "expression": "now()",
+                "kind": "function"
+              },
+              "nativeType": "timestamptz",
+              "nullable": false
+            },
+            "authorId": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            },
+            "id": {
+              "codecId": "sql/char@1",
+              "nativeType": "character",
+              "nullable": false,
+              "typeParams": {
+                "length": 36
+              }
+            },
+            "title": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            }
+          },
+          "foreignKeys": [
+            {
+              "columns": [
+                "authorId"
+              ],
+              "constraint": true,
+              "index": true,
+              "onDelete": "restrict",
+              "references": {
+                "columns": [
+                  "id"
+                ],
+                "table": "author"
+              }
+            }
+          ],
+          "indexes": [
+            {
+              "columns": [
+                "authorId"
+              ]
+            }
+          ],
+          "primaryKey": {
+            "columns": [
+              "id"
+            ]
+          },
+          "uniques": []
+        }
+      }
+    },
+    "execution": {
+      "executionHash": "sha256:c1c6dbad37df527e0858e13a3bb35e93dad2821026f69ecfec04557404bde7e6",
+      "mutations": {
+        "defaults": [
+          {
+            "onCreate": {
+              "id": "uuidv4",
+              "kind": "generator"
+            },
+            "ref": {
+              "column": "id",
+              "table": "author"
+            }
+          },
+          {
+            "onCreate": {
+              "id": "uuidv4",
+              "kind": "generator"
+            },
+            "ref": {
+              "column": "id",
+              "table": "book"
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "postgres": {
+        "jsonAgg": true,
+        "lateral": true,
+        "limit": true,
+        "orderBy": true,
+        "returning": true
+      },
+      "sql": {
+        "defaultInInsert": true,
+        "enums": true,
+        "returning": true
+      }
+    },
+    "extensionPacks": {},
+    "meta": {},
+    "_generated": {
+      "warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+      "message": "This file is automatically generated by \"prisma-next contract emit\".",
+      "regenerate": "To regenerate, run: prisma-next contract emit"
+    }
+  },
+  "toContract": {
+    "schemaVersion": "1",
+    "targetFamily": "sql",
+    "target": "postgres",
+    "profileHash": "sha256:1a8dbe044289f30a1de958fe800cc5a8378b285d2e126a8c44b58864bac2c18e",
+    "roots": {
+      "author": "Author",
+      "book": "Book"
+    },
+    "models": {
+      "Author": {
+        "fields": {
+          "bio": {
+            "nullable": true,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          },
+          "id": {
+            "nullable": false,
+            "type": {
+              "codecId": "sql/char@1",
+              "kind": "scalar",
+              "typeParams": {
+                "length": 36
+              }
+            }
+          },
+          "name": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          }
+        },
+        "relations": {},
+        "storage": {
+          "fields": {
+            "bio": {
+              "column": "bio"
+            },
+            "id": {
+              "column": "id"
+            },
+            "name": {
+              "column": "name"
+            }
+          },
+          "table": "author"
+        }
+      },
+      "Book": {
+        "fields": {
+          "addedAt": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/timestamptz@1",
+              "kind": "scalar"
+            }
+          },
+          "authorId": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          },
+          "id": {
+            "nullable": false,
+            "type": {
+              "codecId": "sql/char@1",
+              "kind": "scalar",
+              "typeParams": {
+                "length": 36
+              }
+            }
+          },
+          "publishedAt": {
+            "nullable": true,
+            "type": {
+              "codecId": "pg/timestamptz@1",
+              "kind": "scalar"
+            }
+          },
+          "title": {
+            "nullable": false,
+            "type": {
+              "codecId": "pg/text@1",
+              "kind": "scalar"
+            }
+          }
+        },
+        "relations": {
+          "author": {
+            "cardinality": "N:1",
+            "on": {
+              "localFields": [
+                "authorId"
+              ],
+              "targetFields": [
+                "id"
+              ]
+            },
+            "to": "Author"
+          }
+        },
+        "storage": {
+          "fields": {
+            "addedAt": {
+              "column": "addedAt"
+            },
+            "authorId": {
+              "column": "authorId"
+            },
+            "id": {
+              "column": "id"
+            },
+            "publishedAt": {
+              "column": "publishedAt"
+            },
+            "title": {
+              "column": "title"
+            }
+          },
+          "table": "book"
+        }
+      }
+    },
+    "storage": {
+      "storageHash": "sha256:7d942a3df199fd9480a229c2766a2477152c8a92ab23772ca201f995ee11ffbc",
+      "tables": {
+        "author": {
+          "columns": {
+            "bio": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": true
+            },
+            "id": {
+              "codecId": "sql/char@1",
+              "nativeType": "character",
+              "nullable": false,
+              "typeParams": {
+                "length": 36
+              }
+            },
+            "name": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            }
+          },
+          "foreignKeys": [],
+          "indexes": [],
+          "primaryKey": {
+            "columns": [
+              "id"
+            ]
+          },
+          "uniques": []
+        },
+        "book": {
+          "columns": {
+            "addedAt": {
+              "codecId": "pg/timestamptz@1",
+              "default": {
+                "expression": "now()",
+                "kind": "function"
+              },
+              "nativeType": "timestamptz",
+              "nullable": false
+            },
+            "authorId": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            },
+            "id": {
+              "codecId": "sql/char@1",
+              "nativeType": "character",
+              "nullable": false,
+              "typeParams": {
+                "length": 36
+              }
+            },
+            "publishedAt": {
+              "codecId": "pg/timestamptz@1",
+              "nativeType": "timestamptz",
+              "nullable": true
+            },
+            "title": {
+              "codecId": "pg/text@1",
+              "nativeType": "text",
+              "nullable": false
+            }
+          },
+          "foreignKeys": [
+            {
+              "columns": [
+                "authorId"
+              ],
+              "constraint": true,
+              "index": true,
+              "onDelete": "restrict",
+              "references": {
+                "columns": [
+                  "id"
+                ],
+                "table": "author"
+              }
+            }
+          ],
+          "indexes": [
+            {
+              "columns": [
+                "authorId"
+              ]
+            }
+          ],
+          "primaryKey": {
+            "columns": [
+              "id"
+            ]
+          },
+          "uniques": []
+        }
+      }
+    },
+    "execution": {
+      "executionHash": "sha256:c1c6dbad37df527e0858e13a3bb35e93dad2821026f69ecfec04557404bde7e6",
+      "mutations": {
+        "defaults": [
+          {
+            "onCreate": {
+              "id": "uuidv4",
+              "kind": "generator"
+            },
+            "ref": {
+              "column": "id",
+              "table": "author"
+            }
+          },
+          {
+            "onCreate": {
+              "id": "uuidv4",
+              "kind": "generator"
+            },
+            "ref": {
+              "column": "id",
+              "table": "book"
+            }
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "postgres": {
+        "jsonAgg": true,
+        "lateral": true,
+        "limit": true,
+        "orderBy": true,
+        "returning": true
+      },
+      "sql": {
+        "defaultInInsert": true,
+        "enums": true,
+        "returning": true
+      }
+    },
+    "extensionPacks": {},
+    "meta": {},
+    "_generated": {
+      "warning": "⚠️  GENERATED FILE - DO NOT EDIT",
+      "message": "This file is automatically generated by \"prisma-next contract emit\".",
+      "regenerate": "To regenerate, run: prisma-next contract emit"
+    }
+  },
+  "hints": {
+    "used": [],
+    "applied": [],
+    "plannerVersion": "1.0.0"
+  },
+  "migrationHash": "sha256:254ac2e334ef5b0b4f44bfa1b3fdc1859400b8109a7db0aa509f951ffee5622c"
+}
