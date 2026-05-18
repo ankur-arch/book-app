@@ -27,7 +27,7 @@ import type {
 } from '@prisma-next/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'sha256:64692307267339803ca6cfb9fe6f5a3130a111e6ac9905fe9bfca5a9ee9d2793'>;
+  StorageHashBase<'sha256:7d942a3df199fd9480a229c2766a2477152c8a92ab23772ca201f995ee11ffbc'>;
 export type ExecutionHash =
   ExecutionHashBase<'sha256:c1c6dbad37df527e0858e13a3bb35e93dad2821026f69ecfec04557404bde7e6'>;
 export type ProfileHash =
@@ -51,6 +51,7 @@ export type FieldOutputTypes = {
     readonly title: CodecTypes['pg/text@1']['output'];
     readonly authorId: CodecTypes['pg/text@1']['output'];
     readonly addedAt: CodecTypes['pg/timestamptz@1']['output'];
+    readonly publishedAt: CodecTypes['pg/timestamptz@1']['output'] | null;
   };
 };
 export type FieldInputTypes = {
@@ -64,6 +65,7 @@ export type FieldInputTypes = {
     readonly title: CodecTypes['pg/text@1']['input'];
     readonly authorId: CodecTypes['pg/text@1']['input'];
     readonly addedAt: CodecTypes['pg/timestamptz@1']['input'];
+    readonly publishedAt: CodecTypes['pg/timestamptz@1']['input'] | null;
   };
 };
 export type TypeMaps = TypeMapsType<
@@ -123,6 +125,11 @@ type ContractBase = ContractType<
             readonly codecId: 'pg/timestamptz@1';
             readonly nullable: false;
             readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+          };
+          readonly publishedAt: {
+            readonly nativeType: 'timestamptz';
+            readonly codecId: 'pg/timestamptz@1';
+            readonly nullable: true;
           };
         };
         primaryKey: { readonly columns: readonly ['id'] };
@@ -193,6 +200,10 @@ type ContractBase = ContractType<
           readonly nullable: false;
           readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/timestamptz@1' };
         };
+        readonly publishedAt: {
+          readonly nullable: true;
+          readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/timestamptz@1' };
+        };
       };
       readonly relations: {
         readonly author: {
@@ -211,6 +222,7 @@ type ContractBase = ContractType<
           readonly title: { readonly column: 'title' };
           readonly authorId: { readonly column: 'authorId' };
           readonly addedAt: { readonly column: 'addedAt' };
+          readonly publishedAt: { readonly column: 'publishedAt' };
         };
       };
     };
