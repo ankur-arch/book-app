@@ -1,0 +1,5 @@
+{
+  "migration": "20260518T1931_add_published_at",
+  "hash": "sha256:7d942a3df199fd9480a229c2766a2477152c8a92ab23772ca201f995ee11ffbc",
+  "note": "Simulated production database head; in real deployments CI queries the live DB instead."
+}
